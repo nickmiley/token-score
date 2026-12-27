@@ -155,8 +155,8 @@ async function bootstrap() {
         view.setTheme(isLight);
         renderAllScoreState();
       }
-      if (changes.score?.newValue) {
-        cachedScore = changes.score.newValue;
+      if (changes.score) {
+        cachedScore = changes.score.newValue ?? null;
         renderAllScoreState();
       }
       if (changes.sessions) {

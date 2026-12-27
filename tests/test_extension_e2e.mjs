@@ -28,6 +28,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { createLocalServer } from '../server/local/index.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -418,7 +419,7 @@ async function main() {
     }
     console.log('[E2E] ✓ Team tab DataTableAccordion verified');
 
-    // 7. Verify Options page shows connected account, Reveal/Hide API key, and Clear local data
+    // 7. Verify Options page shows connected account, Reveal/Hide API key, and "Use local (:8787)" button
     await optionsPage.reload({ waitUntil: 'domcontentloaded' });
     await waitForCondition(
       async () => (await optionsPage.locator('#signed-in').isVisible()),
@@ -431,11 +432,98 @@ async function main() {
     if (SCREENSHOT_DIR) {
       await optionsPage.screenshot({ path: path.join(SCREENSHOT_DIR, '06_options_page.png') });
     }
-    console.log('[E2E] ✓ Options page signed-in state and API key reveal/hide verified');
+
+    // Verify "Use local (:8787)" shortcut sets the local server URL
+    await optionsPage.click('#useLocalServer');
+    await waitForCondition(
+      async () => (await optionsPage.locator('#serverUrl').inputValue()) === 'http://127.0.0.1:8787',
+      'Use local (:8787) sets serverUrl'
+    );
+    console.log('[E2E] ✓ Options page signed-in state, API key reveal/hide, and Use local (:8787) verified');
+
+    // 8. Live integration against real `server/local/` JSON-persisted prototyping server (zero 404s!)
+    const localDbPath = path.join(userDataDir, 'local-store.json');
+    const localSrv = createLocalServer({ dbPath: localDbPath, seed: true });
+    await new Promise((resolve) => localSrv.server.listen(0, '127.0.0.1', resolve));
+    const localPort = localSrv.server.address().port;
+    const localUrl = `http://127.0.0.1:${localPort}`;
+    try {
+      // Disconnect mock account, clear cached score/sessions, and point at real server/local
+      await optionsPage.click('#signout');
+      await optionsPage.click('#clear');
+      await waitForCondition(
+        async () => (await panel.locator('#display-score-value').textContent()) === '—',
+        'sidepanel resets to unrated after Clear local data'
+      );
+      await optionsPage.fill('#serverUrl', localUrl);
+      await optionsPage.fill('#displayName', 'Local Proto User');
+      await optionsPage.click('#register');
+      await waitForCondition(
+        async () => ((await optionsPage.locator('#status').textContent()) || '').includes('Connected'),
+        'registered against real server/local'
+      );
+
+      // Open a thread and append a NEW live user + assistant turn so v2 delta crediting credits real growth
+      await chatPage.goto(chatServer.url.replace('e2e-thread-1', 'e2e-local-live-1'), {
+        waitUntil: 'domcontentloaded',
+      });
+      await new Promise((r) => setTimeout(r, 1700));
+      await chatPage.evaluate((secret) => {
+        const thread = document.getElementById('thread');
+        const u = document.createElement('div');
+        u.setAttribute('data-testid', 'user-message');
+        u.textContent = `${secret}: Provide a crisp 3-bullet TypeScript interface for the retry config.`;
+        const a = document.createElement('div');
+        a.setAttribute('data-testid', 'assistant-message');
+        a.textContent = 'Here is a compact TypeScript interface for retry configuration with maxAttempts, baseDelayMs, and jitter.';
+        thread.append(u, a);
+      }, SECRET_PROMPT_PHRASE);
+      await new Promise((r) => setTimeout(r, 1700));
+
+      // Switch back to Score tab and Sync against real server/local
+      await panel.getByRole('tab', { name: /Score/i }).click();
+      await panel.getByRole('button', { name: /Sync/i }).click();
+      await waitForCondition(
+        async () => {
+          const val = Number(await panel.locator('#display-score-value').textContent());
+          return Number.isFinite(val) && val >= 300 && val <= 850;
+        },
+        'real @tokenscore/core computed rating from server/local',
+        8000
+      );
+
+      // Verify Board tab shows seeded peers + Local Proto User (You)
+      await panel.getByRole('tab', { name: /Board/i }).click();
+      await waitForCondition(
+        async () => {
+          const txt = (await panel.locator('#board-list').textContent()) || '';
+          return txt.includes('Brisk Cedar 19') && txt.includes('Local Proto User (You)');
+        },
+        'real server/local leaderboard rendered'
+      );
+
+      // Verify Team tab shows auto-created Local Prototyping Team (4 members)
+      await panel.getByRole('tab', { name: /Team/i }).click();
+      await waitForCondition(
+        async () => ((await panel.locator('#team-stack').textContent()) || '').includes('Local Prototyping Team (4 members)'),
+        'real server/local Local Prototyping Team rendered'
+      );
+
+      // Verify JSON store persisted cleanly with zero raw prompt text
+      const persistedJson = fs.readFileSync(localDbPath, 'utf8');
+      assert.equal(
+        persistedJson.includes(SECRET_PROMPT_PHRASE),
+        false,
+        'PRIVACY VIOLATION: raw prompt text persisted in server/local store.json!'
+      );
+      console.log(`[E2E] ✓ Live extension <-> server/local integration verified on ${localUrl} (zero 404s, real score, Board & Local Prototyping Team)`);
+    } finally {
+      await new Promise((resolve) => localSrv.server.close(resolve));
+    }
 
     assert.deepEqual(pageErrors, [], `Unexpected page errors: ${pageErrors.join('; ')}`);
     assert.deepEqual(consoleErrors, [], `Unexpected console errors: ${consoleErrors.join('; ')}`);
-    console.log('[E2E] SUCCESS: All TokenScore MV3 Side Panel, privacy, and UX checks passed with zero errors!');
+    console.log('[E2E] SUCCESS: All TokenScore MV3 Side Panel, privacy, server/local, and UX checks passed with zero errors!');
   } finally {
     if (context) await context.close();
     apiServer.server.close();

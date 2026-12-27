@@ -52,3 +52,39 @@ Validation:
   nudge, v2 delta upload with verified zero raw prompt text, 742 Efficient gauge,
   receipt ledger, Dark Pine / Light Paper toggle, Board cohort filter, Team
   accordion, Options page API key reveal/hide).
+
+## 2026-12-26 — Ad-hoc local prototyping server (`server/local/`)
+
+Added a zero-dependency, JSON-persisted localhost server under `server/local/`
+so every TokenScore extension workflow (registration, v2 delta uploads, instant
+300–850 scoring, cohort leaderboards, and manager team views) can be exercised
+locally without deploying Railway or running manual weekly recompute jobs.
+
+Key deliverables:
+1. **Local Server & JSON Store (`server/local/`)**:
+   - `server/local/store.js`: Atomic JSON file persistence (`server/local/data/store.json`,
+     git-ignored), pre-seeded with 6 realistic peers across ChatGPT, Claude,
+     Gemini, and Copilot; auto-creates a `"Local Prototyping Team"` with 3 peers
+     for every newly registered local user.
+   - `server/local/scoring-engine.js`: Reuses real `@tokenscore/core` scoring
+     & rating math plus `server/src/session-delta.js` v2 delta crediting,
+     recomputing immediately on every upload (`minTurns: 1`).
+   - `server/local/index.js`: Full REST API (`/health`, `/`, `/v1/users`,
+     `/v1/me`, `/v1/sessions`, `/v1/me/score`, `/v1/leaderboard`, `/v1/teams`,
+     `/v1/me/teams`, `/v1/teams/:id`, `/v1/teams/:id/members`, `/v1/admin/recompute`,
+     plus `/v1/local/seed` and `/v1/local/reset`), wired to `npm run server:local`.
+2. **Options Shortcut & Live Bug Fixes**:
+   - Added one-click **Use local (:8787)** button in `extension/options.html`
+     and `extension/app/options.js` (`http://127.0.0.1:8787`).
+   - Fixed two real UX bugs caught by live Chromium integration testing:
+     - `extension/app/sidepanel.js`: Clearing local data now resets the open
+       Side Panel's in-memory `cachedScore` to `null` (unrated `—`).
+     - `extension/app/options.js`: Clicking **Create my account** now reads
+       `#displayName` before `save()` re-renders the form (and **Disconnect**
+       clears `displayName`).
+
+Validation:
+- `npm run test:all` (build + 21/21 `@tokenscore/core` + 13/13 unit/secrecy +
+  `test:server` REST/delta/privacy/team/restart-persistence/reset +
+  loaded-extension Chromium E2E including live `server/local` round-trip):
+  all passing with zero console/page errors.

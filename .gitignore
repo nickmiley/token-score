@@ -7,10 +7,11 @@ test-results/
 # Dependencies
 node_modules/
 
-# Local SQLite database & env
+# Local SQLite database, local JSON prototyping store & env
 *.db
 *.db-wal
 *.db-shm
+server/local/data/
 .env
 .env.*
 !.env.example

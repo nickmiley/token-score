@@ -12,11 +12,13 @@
     "build:content": "node scripts/build_content.mjs",
     "build": "npm run build:content",
     "server": "npm start --workspace @tokenscore/server",
+    "server:local": "node server/local/index.js",
     "recompute": "npm run recompute --workspace @tokenscore/server",
     "test:core": "npm test --workspace @tokenscore/core",
     "test:unit": "node --test tests/test_tokenscore_presenter.mjs tests/test_signals_and_aggregate.mjs tests/test_delta_and_background.mjs tests/test_secrecy_guard.mjs",
+    "test:server": "node --test tests/test_local_server.mjs",
     "test:e2e": "node tests/test_extension_e2e.mjs",
-    "test:all": "npm run build:content && npm run test:core && npm run test:unit && npm run test:e2e"
+    "test:all": "npm run build:content && npm run test:core && npm run test:unit && npm run test:server && npm run test:e2e"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",

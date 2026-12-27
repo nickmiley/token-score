@@ -26,6 +26,7 @@ token-score/
 │   └── app/                Thin composition (tokenscore.css, board-view.js, sidepanel-view.js, sidepanel.js, options.js)
 ├── packages/core/          Pure server-side scoring, rating, tokenizer, text & feature library
 ├── server/                 Zero-dependency Node HTTP + SQLite API server & v2 delta crediting
+│   └── local/              Ad-hoc localhost prototyping server persisted to JSON (`server/local/data/store.json`)
 ├── scripts/                `build_content.mjs` (esbuild IIFE bundler + secrecy check)
 ├── tests/                  Unit, delta, secrecy guard, and loaded-extension Chromium E2E suites
 └── docs/                   Architecture guide, design doc, v2 upload schema, and engineering log
@@ -53,9 +54,15 @@ npm run build:content
 # Run all tests (build + core + unit/delta/secrecy + loaded-extension Chromium E2E)
 npm run test:all
 
-# Start local API server on :8787 (optional)
+# Start the ad-hoc local prototyping server on http://127.0.0.1:8787
+# (JSON-persisted at server/local/data/store.json, pre-seeded peers + instant scoring + Local Prototyping Team)
+npm run server:local
+
+# Or start the production SQLite server on :8787
 TOKENSCORE_ADMIN_TOKEN=change-me npm run server
 ```
+
+To point the loaded Chrome extension at the local prototyping server, open **TokenScore Settings** (gear icon in the Side Panel footer), click **Use local (:8787)**, and then click **Start measuring** (or **Create my account**). See [server/local/README.md](server/local/README.md) for reset/seed endpoints and environment variables.
 
 ---
 

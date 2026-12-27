@@ -80,17 +80,25 @@ async function init() {
     void save();
   });
 
+  $('useLocalServer')?.addEventListener('click', async () => {
+    $('serverUrl').value = 'http://127.0.0.1:8787';
+    if (await save()) {
+      setStatus('Using local server (http://127.0.0.1:8787)');
+    }
+  });
+
   $('themeSelect').addEventListener('change', () => {
     applyTheme($('themeSelect').value);
   });
 
   $('register').addEventListener('click', async () => {
-    if (!(await save())) return;
     const displayName = $('displayName').value.trim();
     if (displayName.length === 1) {
       setStatus('Display name must be at least 2 characters (or leave blank for random)', true);
       return;
     }
+    if (!(await save())) return;
+    $('displayName').value = displayName;
     setStatus('Connecting…');
     const res = await send(MSG.REGISTER, { displayName, role: $('role').value });
     if (res?.error) {
@@ -121,7 +129,7 @@ async function init() {
   });
 
   $('signout').addEventListener('click', async () => {
-    render(await saveSettings({ apiKey: '', userId: '' }));
+    render(await saveSettings({ apiKey: '', userId: '', displayName: '' }));
     setStatus('Disconnected');
   });
 

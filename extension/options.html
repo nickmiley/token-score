@@ -55,8 +55,11 @@
 
       <div class="ts-field">
         <label for="serverUrl">Server URL</label>
-        <input type="url" id="serverUrl" placeholder="https://tokenscoreserver-production.up.railway.app">
-        <span class="ts-help">Where your numeric feature vectors are scored. Run locally with <code>npm run server</code>.</span>
+        <div class="ts-row" style="margin-top: 0;">
+          <input type="url" id="serverUrl" placeholder="https://tokenscoreserver-production.up.railway.app" style="flex: 1; min-width: 220px;">
+          <button type="button" id="useLocalServer" class="ext-btn-quiet">Use local (:8787)</button>
+        </div>
+        <span class="ts-help">Where your numeric feature vectors are scored. Run a local JSON-backed prototyping server with <code>npm run server:local</code>.</span>
       </div>
 
       <div id="signed-out">
