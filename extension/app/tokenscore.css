@@ -1,0 +1,347 @@
+/* ==========================================================================
+   TokenScore Brand Overrides & App-Specific Styles (Dark Pine & Light Paper)
+   Built strictly on top of ../lib/ui-kit/styles/{tokens,shell,components}.css
+   ========================================================================== */
+
+/* Dark Pine Theme (default on :root) */
+:root {
+  --ext-bg-primary: #101614;
+  --ext-bg-surface: #161e1b;
+  --ext-bg-surface-elevated: #1c2622;
+  --ext-bg-surface-card: #222f2a;
+  --ext-bg-surface-hover: #283832;
+  --ext-bg-subtle: #131a17;
+  --ext-bg-inset: #0e1412;
+  --ext-bg-tabs: #131a17;
+  --ext-bg-hero: linear-gradient(180deg, #192420 0%, #141c19 100%);
+  --ext-bg-toast: #1f2b26;
+
+  --ext-border-subtle: rgba(232, 236, 233, 0.08);
+  --ext-border-medium: rgba(232, 236, 233, 0.14);
+  --ext-border-bright: rgba(232, 236, 233, 0.25);
+
+  --ext-text-primary: #e8ece9;
+  --ext-text-secondary: #a6b4ad;
+  --ext-text-muted: #788880;
+  --ext-text-inverse: #ffffff;
+
+  /* Pine / Sage Brand Accent */
+  --ext-accent: #7fb8a4;
+  --ext-accent-gradient: linear-gradient(135deg, #2f5d50 0%, #4b8a77 100%);
+  --ext-accent-glow: rgba(127, 184, 164, 0.28);
+  --ext-accent-shadow: rgba(47, 93, 80, 0.35);
+  --ext-accent-shadow-hover: rgba(47, 93, 80, 0.48);
+  --ext-accent-border: rgba(127, 184, 164, 0.3);
+  --ext-accent-border-strong: rgba(127, 184, 164, 0.5);
+
+  /* Semantic Status */
+  --ext-status-active: #7fb8a4;
+  --ext-status-active-text: #8ec9b5;
+  --ext-status-active-bg: rgba(127, 184, 164, 0.12);
+  --ext-status-active-bg-strong: rgba(127, 184, 164, 0.16);
+  --ext-status-active-bg-pill: rgba(127, 184, 164, 0.2);
+  --ext-status-active-border: rgba(127, 184, 164, 0.3);
+  --ext-status-active-border-strong: rgba(127, 184, 164, 0.36);
+
+  --ext-status-warning: #e08a5d;
+  --ext-status-warning-text: #ebb08c;
+  --ext-status-warning-bg: rgba(224, 138, 93, 0.14);
+  --ext-status-warning-border: rgba(224, 138, 93, 0.34);
+
+  --ext-status-danger: #e0705d;
+  --ext-status-danger-text: #f09586;
+  --ext-status-danger-bg: rgba(224, 112, 93, 0.16);
+  --ext-status-danger-border: rgba(224, 112, 93, 0.34);
+
+  /* 4-Tier Efficiency Palette (Terracotta -> Amber -> Teal -> Sage) */
+  --ext-tier-1: #e0705d;
+  --ext-tier-1-bg: rgba(224, 112, 93, 0.14);
+  --ext-tier-1-border: rgba(224, 112, 93, 0.34);
+
+  --ext-tier-2: #e0a458;
+  --ext-tier-2-bg: rgba(224, 164, 88, 0.14);
+  --ext-tier-2-border: rgba(224, 164, 88, 0.34);
+
+  --ext-tier-3: #6ba8b8;
+  --ext-tier-3-bg: rgba(107, 168, 184, 0.14);
+  --ext-tier-3-border: rgba(107, 168, 184, 0.34);
+
+  --ext-tier-4: #7fb8a4;
+  --ext-tier-4-bg: rgba(127, 184, 164, 0.15);
+  --ext-tier-4-border: rgba(127, 184, 164, 0.34);
+
+  --ext-gauge-track: rgba(232, 236, 233, 0.1);
+}
+
+/* Light Paper Theme (.ext-theme-light) */
+.ext-theme-light {
+  --ext-bg-primary: #f3f4f2;
+  --ext-bg-surface: #ffffff;
+  --ext-bg-surface-elevated: #f7f8f6;
+  --ext-bg-surface-card: #e9ebe8;
+  --ext-bg-surface-hover: #dfe3de;
+  --ext-bg-subtle: #eef0ed;
+  --ext-bg-inset: #f7f8f6;
+  --ext-bg-tabs: #f8f9f7;
+  --ext-bg-hero: linear-gradient(180deg, #ffffff 0%, #f5f6f4 100%);
+  --ext-bg-toast: #16211e;
+
+  --ext-border-subtle: rgba(22, 33, 30, 0.09);
+  --ext-border-medium: rgba(22, 33, 30, 0.15);
+  --ext-border-bright: rgba(22, 33, 30, 0.26);
+
+  --ext-text-primary: #16211e;
+  --ext-text-secondary: #495752;
+  --ext-text-muted: #5c6963;
+  --ext-text-inverse: #ffffff;
+
+  --ext-accent: #2f5d50;
+  --ext-accent-gradient: linear-gradient(135deg, #2f5d50 0%, #3d7565 100%);
+  --ext-accent-glow: rgba(47, 93, 80, 0.22);
+
+  --ext-status-active: #2f5d50;
+  --ext-status-active-text: #244b40;
+  --ext-status-active-bg: rgba(47, 93, 80, 0.1);
+  --ext-status-active-bg-strong: rgba(47, 93, 80, 0.14);
+  --ext-status-active-bg-pill: rgba(47, 93, 80, 0.16);
+  --ext-status-active-border: rgba(47, 93, 80, 0.28);
+
+  --ext-status-warning: #b3572b;
+  --ext-status-warning-text: #94441f;
+  --ext-status-warning-bg: rgba(179, 87, 43, 0.1);
+  --ext-status-warning-border: rgba(179, 87, 43, 0.28);
+
+  --ext-status-danger: #b3432b;
+  --ext-status-danger-text: #963420;
+  --ext-status-danger-bg: rgba(179, 67, 43, 0.12);
+
+  --ext-tier-1: #b3432b;
+  --ext-tier-1-bg: rgba(179, 67, 43, 0.1);
+  --ext-tier-1-border: rgba(179, 67, 43, 0.28);
+
+  --ext-tier-2: #b36b2b;
+  --ext-tier-2-bg: rgba(179, 107, 43, 0.1);
+  --ext-tier-2-border: rgba(179, 107, 43, 0.28);
+
+  --ext-tier-3: #2d6a7a;
+  --ext-tier-3-bg: rgba(45, 106, 122, 0.1);
+  --ext-tier-3-border: rgba(45, 106, 122, 0.28);
+
+  --ext-tier-4: #2f5d50;
+  --ext-tier-4-bg: rgba(47, 93, 80, 0.11);
+  --ext-tier-4-border: rgba(47, 93, 80, 0.28);
+
+  --ext-gauge-track: rgba(22, 33, 30, 0.1);
+}
+
+/* --------------------------------------------------------------------------
+   TokenScore-Specific: Cohort Leaderboard (Board tab)
+   -------------------------------------------------------------------------- */
+.ts-board-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ts-cohort-select {
+  background: var(--ext-bg-subtle);
+  color: var(--ext-text-primary);
+  border: 1px solid var(--ext-border-medium);
+  border-radius: var(--ext-radius-sm);
+  font-family: var(--ext-font-sans);
+  font-size: 11.5px;
+  padding: 4px 8px;
+}
+
+.ts-board-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ts-board-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: var(--ext-radius-sm);
+  border-bottom: 1px dotted var(--ext-border-subtle);
+  font-size: 12px;
+  color: var(--ext-text-primary);
+}
+
+.ts-board-item.is-you {
+  background: var(--ext-status-active-bg);
+  border: 1px solid var(--ext-status-active-border);
+  font-weight: 700;
+}
+
+.ts-board-rank {
+  font-family: var(--ext-font-mono);
+  color: var(--ext-text-muted);
+  min-width: 24px;
+}
+
+.ts-board-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ts-board-rating {
+  font-family: var(--ext-font-mono);
+  font-weight: 700;
+}
+
+.ts-board-meta,
+.ts-team-footnote {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--ext-text-muted);
+}
+
+.ts-error-text {
+  font-size: 11.5px;
+  color: var(--ext-status-danger-text);
+  font-weight: 600;
+}
+
+.ts-team-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   TokenScore-Specific: Options Page (Standalone Document)
+   -------------------------------------------------------------------------- */
+body.ts-options-page {
+  height: auto;
+  min-height: 100vh;
+  overflow-y: auto;
+  background: var(--ext-bg-primary);
+  color: var(--ext-text-primary);
+  font-family: var(--ext-font-sans);
+  padding: 28px 20px 48px;
+}
+
+.ts-options-container {
+  max-width: 580px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ts-options-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.ts-options-subtitle {
+  font-size: 12.5px;
+  color: var(--ext-text-secondary);
+  margin-top: 4px;
+}
+
+.ts-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 12px;
+}
+
+.ts-field:first-of-type {
+  margin-top: 0;
+}
+
+.ts-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ext-text-primary);
+}
+
+.ts-field input,
+.ts-field select {
+  background: var(--ext-bg-subtle);
+  color: var(--ext-text-primary);
+  border: 1px solid var(--ext-border-medium);
+  border-radius: var(--ext-radius-sm);
+  padding: 7px 10px;
+  font-family: var(--ext-font-sans);
+  font-size: 12.5px;
+}
+
+.ts-field .ts-help {
+  font-size: 11px;
+  color: var(--ext-text-muted);
+}
+
+.ts-toggle-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ext-text-primary);
+  margin-top: 10px;
+}
+
+.ts-toggle-row input[type="checkbox"] {
+  margin-top: 3px;
+  accent-color: var(--ext-accent);
+}
+
+.ts-inline-number {
+  width: 88px;
+  background: var(--ext-bg-subtle);
+  color: var(--ext-text-primary);
+  border: 1px solid var(--ext-border-medium);
+  border-radius: var(--ext-radius-sm);
+  padding: 2px 6px;
+  font-family: var(--ext-font-mono);
+  font-size: 12px;
+}
+
+.ts-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ts-key-value {
+  font-family: var(--ext-font-mono);
+  font-size: 12px;
+  word-break: break-all;
+  color: var(--ext-text-primary);
+}
+
+.ts-status-inline {
+  font-size: 12px;
+  color: var(--ext-text-muted);
+}
+
+.ts-status-inline.is-error {
+  color: var(--ext-status-danger-text);
+  font-weight: 600;
+}
+
+.ts-options-page [hidden] {
+  display: none !important;
+}
+
+#signed-in,
+#signed-out {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ext-border-subtle);
+}

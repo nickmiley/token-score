@@ -1,0 +1,23 @@
+# Build & test outputs
+dist/
+coverage/
+playwright-report/
+test-results/
+
+# Dependencies
+node_modules/
+
+# Local SQLite database & env
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.*
+!.env.example
+
+# OS / editor noise
+*.log
+*.tmp
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TokenScore Settings</title>
+  <link rel="stylesheet" href="lib/ui-kit/styles/tokens.css">
+  <link rel="stylesheet" href="lib/ui-kit/styles/components.css">
+  <link rel="stylesheet" href="app/tokenscore.css">
+</head>
+<body class="ts-options-page">
+  <main class="ts-options-container">
+    <header>
+      <h1 class="ts-options-title">TokenScore Settings</h1>
+      <p class="ts-options-subtitle">
+        Everything is measured inside your browser tab. Only numeric counters and hashed conversation IDs are sent to the server you choose below.
+      </p>
+    </header>
+
+    <section class="ext-card-section">
+      <div class="ext-section-header">
+        <span class="ext-section-icon" aria-hidden="true">📏</span>
+        <h2 class="ext-section-title">Measuring &amp; Appearance</h2>
+      </div>
+
+      <label class="ts-toggle-row">
+        <input type="checkbox" id="enabled">
+        <span>Measure my chats on ChatGPT, Claude, Gemini and Copilot. Turning this off stops observation immediately; local data stays until cleared.</span>
+      </label>
+
+      <label class="ts-toggle-row">
+        <input type="checkbox" id="nudges">
+        <span>
+          Show an in-page coaching notice when a thread's context passes
+          <input type="number" id="nudgeThreshold" class="ts-inline-number" min="5000" step="5000">
+          tokens.
+        </span>
+      </label>
+
+      <div class="ts-field">
+        <label for="themeSelect">Side Panel Theme</label>
+        <select id="themeSelect">
+          <option value="system">Match system (Dark Pine / Light Paper)</option>
+          <option value="dark">Dark Pine</option>
+          <option value="light">Light Paper</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="ext-card-section">
+      <div class="ext-section-header">
+        <span class="ext-section-icon" aria-hidden="true">🌐</span>
+        <h2 class="ext-section-title">Server &amp; Account</h2>
+      </div>
+
+      <div class="ts-field">
+        <label for="serverUrl">Server URL</label>
+        <input type="url" id="serverUrl" placeholder="https://tokenscoreserver-production.up.railway.app">
+        <span class="ts-help">Where your numeric feature vectors are scored. Run locally with <code>npm run server</code>.</span>
+      </div>
+
+      <div id="signed-out">
+        <div class="ts-field">
+          <label for="displayName">Display name</label>
+          <input type="text" id="displayName" maxlength="40" placeholder="Leave blank for a random handle (e.g. Quiet Heron 42)">
+        </div>
+
+        <div class="ts-field">
+          <label for="role">Role</label>
+          <select id="role">
+            <option value="engineer">Engineer</option>
+            <option value="writer">Writer</option>
+            <option value="analyst">Analyst</option>
+            <option value="sales">Sales</option>
+            <option value="support">Support</option>
+            <option value="general" selected>General</option>
+          </select>
+          <span class="ts-help">Used for cohort comparisons; not shown on public leaderboards.</span>
+        </div>
+
+        <div class="ts-row">
+          <button type="button" id="register" class="ext-btn-primary ext-btn-compact">Create my account</button>
+          <span class="ts-help">or</span>
+          <input type="password" id="apiKeyInput" placeholder="Paste existing ts_ API key" style="flex: 1; min-width: 160px; background: var(--ext-bg-subtle); color: var(--ext-text-primary); border: 1px solid var(--ext-border-medium); border-radius: var(--ext-radius-sm); padding: 6px 8px; font-size: 12px;">
+          <button type="button" id="useKey" class="ext-btn-quiet">Use key</button>
+        </div>
+      </div>
+
+      <div id="signed-in" hidden>
+        <div class="ts-field">
+          <label>Connected as</label>
+          <div id="who" class="ts-key-value"></div>
+        </div>
+        <div class="ts-field">
+          <label>User ID</label>
+          <div id="userId" class="ts-key-value"></div>
+          <span class="ts-help">Share your User ID with a manager to join a team view.</span>
+        </div>
+        <div class="ts-field">
+          <label>API key</label>
+          <div class="ts-row" style="margin-top: 2px;">
+            <span id="apiKey" class="ts-key-value">••••••••••••</span>
+            <button type="button" id="reveal" class="ext-btn-quiet">Reveal</button>
+          </div>
+          <span class="ts-help">Keep this private. Anyone with it can upload sessions as you.</span>
+        </div>
+        <div class="ts-row">
+          <button type="button" id="signout" class="ext-btn-quiet">Disconnect</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ext-card-section">
+      <div class="ext-section-header">
+        <span class="ext-section-icon" aria-hidden="true">💾</span>
+        <h2 class="ext-section-title">Data &amp; Sync</h2>
+      </div>
+      <div class="ts-row">
+        <button type="button" id="save" class="ext-btn-primary ext-btn-compact">Save changes</button>
+        <button type="button" id="syncNow" class="ext-btn-quiet">↻ Sync now</button>
+        <button type="button" id="clear" class="ext-btn-quiet">Clear local data</button>
+        <span id="status" class="ts-status-inline" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app/options.js"></script>
+</body>
+</html>
